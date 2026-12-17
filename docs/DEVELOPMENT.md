@@ -117,6 +117,11 @@ No production credentials, Docker socket, or Azure login is needed for ordinary 
 
 ## Maintenance and boundaries
 
+- Prefer upstream dependency ranges over pnpm overrides so compatible transitive updates remain
+  available after the eight-day cooldown. Use an override only for a specific security or
+  compatibility requirement, and document its reason and `YYYY-MM-DD` review date beside the entry
+  in `pnpm-workspace.yaml`. If a CVE applies, include its ID and a link to its CVE record.
+  Recheck overrides during dependency updates and remove obsolete ones.
 - The development image is deliberately separate from the small Native AOT runtime image.
 - Keep the image digest and exact Node version age-verified with `pnpm run validate:dependency-age`.
   Node `26.10.0` had not completed the eight-day cooldown when this setup was introduced.

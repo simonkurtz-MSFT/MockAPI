@@ -4,13 +4,13 @@ packages:
 allowBuilds:
   esbuild: true
 
+# Prefer upstream dependency ranges; the lockfile records exact resolutions.
+# Any override must include a specific reason and a YYYY-MM-DD review date.
 overrides:
-  katex: 0.18.10
-  nanoid: 3.3.18
-  postcss: 8.5.32
-  re2js: 2.9.1
-  smol-toml: 1.9.1
-  source-map-js: 1.2.2
+  # Reviewed 2026-12-17: micromark-extension-math requires vulnerable KaTeX ^0.16.0.
+  # CVE-2026-103923: https://www.cve.org/CVERecord?id=CVE-2026-103923
+  # GHSA-238p-pmpm-9mq7 is fixed in >=0.18.2; remove when upstream no longer needs vulnerable versions.
+  katex@<0.18.2: 0.19.1
 
 lockfileIncludeTarballUrl: false
 minimumReleaseAge: 11520
